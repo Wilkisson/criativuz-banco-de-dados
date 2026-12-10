@@ -15,3 +15,17 @@ SELECT clientes.nome AS cliente,
 FROM pedidos
 JOIN clientes ON pedidos.cliente_id = clientes.id
 JOIN produtos ON pedidos.produto_id = produtos.id;
+
+
+-- 5. Mostrar o nome e o preço dos produtos.
+SELECT nome, preco_unitario
+ FROM produtos;
+
+-- 6. Listar os produtos com preço maior que 70
+SELECT nome, preco_unitario 
+FROM produtos
+WHERE preco_unitario > 70; 
+
+-- 7. Mostrar os pedidos com status 'entregue'.
+SELECT * FROM pedidos
+WHERE status = 'entregue';
