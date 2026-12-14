@@ -29,3 +29,25 @@ WHERE preco_unitario > 70;
 -- 7. Mostrar os pedidos com status 'entregue'.
 SELECT * FROM pedidos
 WHERE status = 'entregue';
+
+-- 8. Produtos do mais caro para o mais barato
+SELECT nome, preco_unitario
+FROM produtos
+ORDER BY preco_unitario DESC;
+
+-- 9a. Total de pedidos
+SELECT COUNT(*) AS total_pedidos
+FROM pedidos;
+
+-- 9b. Total de pedidos em arte
+SELECT COUNT(*) AS pedidos_em_arte
+FROM pedidos
+WHERE status = 'em arte';
+
+-- 10. Valor total de cada pedido, com cliente e produto
+SELECT clientes.nome AS cliente,
+       produtos.nome AS produto,
+       pedidos.quantidade * produtos.preco_unitario AS total
+FROM pedidos
+JOIN clientes ON pedidos.cliente_id = clientes.id
+JOIN produtos ON pedidos.produto_id = produtos.id;  
